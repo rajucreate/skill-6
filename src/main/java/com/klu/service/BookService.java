@@ -1,29 +1,34 @@
 package com.klu.service;
 
+import java.util.ArrayList;
 import java.util.List;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
-
 import com.klu.model.Book;
-import com.klu.repo.BookRepository;
 
 @Service
 public class BookService {
 
-    @Autowired
-    private BookRepository repo;
+    private List<Book> books = new ArrayList<>();
 
-    public Book addBook(Book book) {
-        return repo.save(book);
+    public void addBook(Book book) {
+        books.add(book);
     }
 
     public List<Book> getAllBooks() {
-        return repo.findAll();
+        return books;
     }
 
     public Book getBookById(int id) {
-        return repo.findById(id).orElse(null);
+        for(Book b : books) {
+            if(b.getId() == id) {
+                return b;
+            }
+        }
+        return null;
     }
-    
+
+    public int getCount() {
+        return books.size();
+    }
 }

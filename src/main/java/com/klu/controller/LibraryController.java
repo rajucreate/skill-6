@@ -25,7 +25,7 @@ public class LibraryController {
     // 3. /count
     @GetMapping("/count")
     public int totalBooks() {
-        return 100;
+        return service.getCount();
     }
 
     // 4. /price
@@ -42,8 +42,8 @@ public class LibraryController {
 
     // 6. /books/{id}
     @GetMapping("/books/{id}")
-    public String getBookById(@PathVariable int id) {
-        return "Book details for ID: " + id;
+    public Book getBookById(@PathVariable int id) {
+        return service.getBookById(id);
     }
 
     // 7. /search?title=Java
